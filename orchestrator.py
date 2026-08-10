@@ -25,7 +25,7 @@ logger = logging.getLogger("orchestrator")
 
 def main():
     parser = argparse.ArgumentParser(
-        description="ETL pipeline for Nigerian SME loan data"
+        description="ETL pipeline for Nigerian Bank Transaction"
     )
     parser.add_argument(
         "--skip-extract",
@@ -50,6 +50,8 @@ def main():
         df = extract(cfg)
     else:
         import pandas as pd
+import utils.transport
+import utils.session
         clean_path = cfg.OUTPUT_DIR / cfg.CLEAN_FILE
         if clean_path.exists():
             df = pd.read_parquet(clean_path)
